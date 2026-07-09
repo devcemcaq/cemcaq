@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-CEMCAQ is an R package that computes and publishes air quality indices (ICA / Índice de Calidad del Aire) for the monitoring stations of Querétaro, Mexico. It extracts pollutant measurements from a SQL database, cleans them, computes per-pollutant indices, maps each index to a risk category, and produces report structures ready to render on a website. Source code and roxygen docs are in Spanish; keep new code and comments in Spanish to match.
+CEMCAQ is an R package that computes and publishes air quality indices (ICA / Índice de Calidad del Aire) for the monitoring stations of Querétaro, Mexico. Given a data frame of pollutant measurements (supplied by the caller), it cleans them, computes per-pollutant indices, maps each index to a risk category, and produces report structures ready to render on a website. Source code and roxygen docs are in Spanish; keep new code and comments in Spanish to match.
 
 ## Commands
 
@@ -21,13 +21,7 @@ This is a standard R package developed with `devtools`/`renv`. Run from an R con
 
 ## Architecture
 
-The package is a pipeline: **extract → format → clean → calculate index → categorize → assemble report → convert to display frame.**
-
-### Data extraction (DB-facing, requires `odbc`)
-- `extract_measurements_data.R` — raw/prevalidated station measurements from `cemcaq.data_stations[_validate]_view`.
-- `extract_air_quality_index_data.R` — pre-computed historical hourly indices from `dbcemcaqgob.mapa[_sinfiltro]_view`; hardcodes station codes (`CAP, COR, EPG, FEO, JOV, SJU`) and index-column mappings.
-
-Both build SQL strings by concatenation and return data frames. They are the only DB-coupled code; the calculation core is pure and DB-agnostic.
+The package is a pipeline: **format → clean → calculate index → categorize → assemble report → convert to display frame.** Measurement input is a data frame the caller provides (e.g. queried from the institutional database); the package itself is DB-agnostic and pure.
 
 ### Formatting & cleaning
 - `format_measurements_dataset.R` — given a `current_date_time` and `max_hours`, filters to that window, **fills gaps with NA rows** so the series is continuous (a hard requirement of the index calculation), and sorts by time.

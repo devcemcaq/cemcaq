@@ -14,7 +14,8 @@ generate_hourly_air_quality_index_report(
   locations,
   parameters,
   categories,
-  indexes
+  indexes,
+  recommendations
 )
 }
 \arguments{
@@ -40,11 +41,14 @@ categoria de calidad del aire corresponden.}
 
 \item{indexes}{Indica cómo o qué consideran los indices para su calculo, asi como a que parametro corresponden y
 que ajustes de harán para calcular el indice de calidad del aire.}
+
+\item{recommendations}{Dataframe con las recomendaciones para la poblacion en general y la poblacion sensible
+segun la categoria de calidad del aire.}
 }
 \value{
 Devuelve una lista con la hora y fecha del reporte, las ubicaciones consideradas, los parametros o contaminantes,
-las categorias de calidad del aire, los indices y que consideran para el calculo, y los resultados, que contienen
-todos los resultados de cada indice calculado.
+las categorias de calidad del aire, los indices y que consideran para el calculo, las recomendaciones por categoria,
+y los resultados, que contienen todos los resultados de cada indice calculado.
 }
 \description{
 Genera un reporte horario con los indices de calidad del aire
