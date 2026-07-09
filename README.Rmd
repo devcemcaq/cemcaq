@@ -16,6 +16,7 @@ knitr::opts_chunk$set(
 # CEMCAQ
 
 <!-- badges: start -->
+[![R-CMD-check](https://github.com/devcemcaq/cemcaq/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/devcemcaq/cemcaq/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 CEMCAQ calcula y publica los índices de calidad del aire (ICA) de las
