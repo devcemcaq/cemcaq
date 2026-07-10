@@ -6,3 +6,6 @@
 .idea/
 ^README\.Rmd$
 ^data-raw$
+^CLAUDE\.md$
+^\.claude$
+^\.github$
